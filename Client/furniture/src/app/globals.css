@@ -1,0 +1,113 @@
+@import "tailwindcss";
+html, body {
+  overflow-x: hidden;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Playfair Display", serif;
+}
+.slick-dots{
+  bottom: 20px !important;
+}
+
+.slick-dots li button:before {
+   
+    font-size: 15px !important;
+  
+}
+.review-slider .slick-dots{
+  bottom: -25px !important;
+}
+
+/* Dropdown rotate Y in */
+@keyframes dropdownRotateY {
+  from {
+    transform: perspective(600px) rotateX(-90deg);
+    perspective: 600px;
+  
+    opacity: 0;
+  }
+  to {
+     transform: perspective(600px) rotateX(0deg);
+    perspective: 600px;
+
+    opacity: 1;
+  }
+}
+
+/* Dropdown rotate Y out */
+@keyframes dropdownRotateYOut {
+  from {
+    transform: perspective(600px) rotateX(-90deg);
+
+    opacity: 1;
+  }
+  to {
+    transform: perspective(600px) rotateX(0deg);
+
+    opacity: 0;
+  }
+}
+
+.animate-dropdown-in {
+  animation: dropdownRotateY 0.4s ease forwards;
+  transform-origin: top center;
+}
+
+.animate-dropdown-out {
+  animation: dropdownRotateYOut 0.4s ease forwards;
+  transform-origin: top center;
+}
+
+@keyframes slideDown {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slideDown {
+  animation: slideDown 0.3s ease-in-out;
+}
+
+ @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-slideDown {
+    animation: slideDown 0.25s ease-out;
+  }
+
+
+  
